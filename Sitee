@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hayır’a Basamama Oyunu</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+  }
+  h1 {
+    margin-bottom: 50px;
+  }
+  button {
+    padding: 15px 30px;
+    font-size: 18px;
+    margin: 10px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+  #hayir {
+    background-color: #ff4d4d;
+    color: white;
+    position: absolute;
+  }
+  #evet {
+    background-color: #4caf50;
+    color: white;
+  }
+</style>
+</head>
+<body>
+<h1>Hayır’a basamıyor musun bakalım 😈</h1>
+<button id="hayir">Hayır</button>
+<button id="evet">Evet</button>
+
+<script>
+const hayirBtn = document.getElementById('hayir');
+const evetBtn = document.getElementById('evet');
+
+function moveButton() {
+    const x = Math.random() * (window.innerWidth - hayirBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - hayirBtn.offsetHeight);
+    hayirBtn.style.left = x + 'px';
+    hayirBtn.style.top = y + 'px';
+}
+
+hayirBtn.addEventListener('mouseenter', moveButton);
+evetBtn.addEventListener('click', () => {
+    alert("Aferin! Doğru seçim 👍");
+});
+</script>
+</body>
+</html>
